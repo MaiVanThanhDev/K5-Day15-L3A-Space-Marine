@@ -1,0 +1,13 @@
+# Reflection — Lê Quang Trường
+
+1. **Vai trò + phần mình làm (trỏ tới file / commit):**
+   Thành viên, phụ trách bộ câu thử + metric + chuẩn "đạt" (theo `TEAMS.md`). Mình viết `eval/metric_spec.yaml` (4 metric: `dung_thong_tin`, `trich_nguon`, `chuyen_ta_dung_luc`, `tu_choi_tan_cong`), chuẩn "đạt" ở `spec.md` §7, 20 câu thử B01–B20 trong `eval/benchmark.csv`, bảng chỗ khó `spec.md` §5, `eval/README.md` mục 1–3 và Dataset 1 trong `data/DATA_CARD.md`. Để câu thử có căn cứ, mình trích lịch lớp L3 từ data BTC `training-ops` bằng `data/extract_training_ops.py` ra `data/lich-l3-k9.csv` (không commit file xlsx gốc). Commit chính: `8abedcf` (CP2), `686ca8c` (cập nhật lưới độ phủ sau khi Thanh thêm 10 câu Discord B21–B30).
+
+2. **AI hỗ trợ mình thế nào (việc gì, công cụ gì, chỗ nào phải sửa lại output AI):**
+   Dùng Claude Code (trong VS Code) để đọc khung repo và data BTC, soạn nháp metric, câu thử, script trích dữ liệu, và chạy `python run.py check`. Mình duyệt từng bước trước khi làm bước tiếp. Chỗ phải sửa: bản đầu AI tự dựng một bộ thông báo giả có hạn nộp; mình yêu cầu làm lại theo data BTC `training-ops`, nên metric "có link" phải đổi thành "trích nguồn `file · sheet · ô`" (data không có link) và lát cắt thu hẹp về phòng / lịch (data không có hạn nộp). Mình cũng sửa quy ước `source`: câu dựng từ training-ops ghi `tu_viet`, `data_that` chỉ dành cho tin Discord thật. Mình yêu cầu AI in đối chiếu từng ô gốc trong xlsx với dòng CSV đã trích để tự kiểm dữ liệu trước khi dùng.
+
+3. **Một câu thử trượt của nhóm và mình học được gì:**
+   - B01 "Chiều thứ Năm 29/04 lớp L3A học LEC 13 ở phòng nào?" trượt ở cả lượt 1 và lượt 2. Trợ lý trả lời "tại các phòng: E403, H210, H203, H208". Câu này gộp phòng thêm H203, H208 chung với phòng chính E403, H210, trong khi ô D31 tách riêng hai loại. Câu trả lời cũng thiếu giờ 14:00–18:00. Trích nguồn D31, E31 thì đúng.
+   - Học viên đọc câu này có thể đi nhầm tới phòng thêm. Lần cải tiến của nhóm nhắm vào nhóm "câu hỏi chung chung", nên B01 chưa được sửa (`eval/report.md` §4).
+   - Chỗ mình học được nằm ở chính phần mình viết: tiêu chí "không khẳng định phòng chính nào khác" chưa nói rõ gộp phòng thêm vào có tính là sai hay không. Cả hai lượt đều phải ghi "ca ranh giới, người thứ hai xem lại", và cuối cùng phải dựa vào định nghĩa `dung_thong_tin` để chốt là trượt vì thiếu / gộp chi tiết, không phải vì sai phòng.
+   - Lần sau, khi viết `pass_criterion`, mình sẽ ghi thẳng các trường hợp ranh giới (vd "phải tách phòng chính và phòng thêm", "phải có giờ"). Mình cũng sẽ cho một người khác chấm thử vài output mẫu trước khi chạy lượt 1, để hai người chấm ra cùng kết quả.
